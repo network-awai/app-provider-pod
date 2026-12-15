@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-provider-pod-v1",
+  "ontologyApiName": "networkAwaiAppProviderPod",
+  "ontologySha256": "31364276231e3bae21a5f26a92b8d62ad4c80701648da6e89f9d97dcb049dff3",
+  "ontologyMetadataSha256": "583bfe875b2ca49b8474fd4535c1a6441ebc123ab9ea5bf06619e91509a9c94c",
+  "sdkTreeSha256": "53c691992fc465547ffc1a1947036f60ae248394db4b11eb11891e281d45204d",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "093576692895c3afe62a2f5cb1e4b48d814eed4501c2942a968a237e980f48aa"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "3ff60ac5e6d9ac6d303d9ffb1317d189a1dd43c7a79c148e27486d121554dbbd"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "a018ddac95896f03268a7d27c6ececc1cf79340b03281965602df36edbef4552"
+    },
+    {
+      "path": "sdk/ontology/actions/approvePublication.ts",
+      "sha256": "1424b6b9dcd8c44fcfea2b95c0ece630fc6a04f33d29f79c67d0ea46e10879fa"
+    },
+    {
+      "path": "sdk/ontology/actions/completeMigration.ts",
+      "sha256": "258bace3b9ee7507e9da565afcd342e18a24082d24fc5e7d3abbb388c23f62b6"
+    },
+    {
+      "path": "sdk/ontology/actions/publishSurface.ts",
+      "sha256": "c066f0d0fd3bb87a4ffbca25c21988a43d63758dd9b43ad607553ba4663a1f1d"
+    },
+    {
+      "path": "sdk/ontology/actions/registerAiueosArtifact.ts",
+      "sha256": "c41686dee2c8bccf389fad073f0c024935e06eb51bec7dc411853900732c5e2f"
+    },
+    {
+      "path": "sdk/ontology/actions/runParityCheck.ts",
+      "sha256": "0b6dcc7fad68e393b673809e37e247638284ee99634ec898ca1cab648498685f"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "178dbd72a10b9774d927e07ee3e1f11d78d5dbbb6cfd925a0be205998ff5f6ba"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "241ec5c9f679c018e5c9dea3e8c6496908d0591a2a1f379a7f2877fa0c474f00"
+    },
+    {
+      "path": "sdk/ontology/objects/AiueosArtifact.ts",
+      "sha256": "5320f07deee54382423a14451754704007310377e3e480941d39ebb7ad425588"
+    },
+    {
+      "path": "sdk/ontology/objects/McpComponent.ts",
+      "sha256": "d761689e3bade8aff209e2ede503d0ee744385def2a1e9f0a1a1bc0e10c92c6b"
+    },
+    {
+      "path": "sdk/ontology/objects/MigrationRecord.ts",
+      "sha256": "ea18707d29b8c62b6a1f1bd2dbaf13851bf701a52fad5d6df748e76054a288b8"
+    },
+    {
+      "path": "sdk/ontology/objects/ProviderPodSurface.ts",
+      "sha256": "55466d015420fe97ea29943fd4c0114c0994d6671fa836f7ec2bcd6d99a0de2c"
+    },
+    {
+      "path": "sdk/ontology/objects/SurfaceParityCheck.ts",
+      "sha256": "ecc33916d3ed159fe50a70caceb1339e402cadc57517219af3f0e18b145f6694"
+    },
+    {
+      "path": "sdk/ontology/objects/SurfacePublication.ts",
+      "sha256": "c6ab2e6d4acb58dba6de575c87c51fca6c859b545f7ba6fdb63658ae1f2e0c94"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

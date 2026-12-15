@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for network-awai/app-provider-pod
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology network.awai.providerpodsurface.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "network-awai/app-provider-pod")
+  (:iri-base "https://itonami.cloud/ns/provider-pod-surface#")
+
+  (class :provider-pod-surface/ProviderPodSurface
+    (:extends [:kotoba/Resource])
+    (:implements [:provider-pod-surface/DomainGovernedArtifact])
+    (:primary-key :provider-pod-surface/surfaceId)
+    (:required [:provider-pod-surface/surfaceId :provider-pod-surface/surfaceName :provider-pod-surface/wasmArtifactPath :provider-pod-surface/sourceEdnPath :provider-pod-surface/isPublished :provider-pod-surface/lastCompiledAt :provider-pod-surface/componentId :provider-pod-surface/migrationId :provider-pod-surface/parityCheckId])
+    (:invariant "surface.isPublished == true implies exists publication where publication.isApproved == true")
+    (:meaning "Enforces that a ProviderPodSurface cannot be published without a corresponding approved SurfacePublication."))
+
+  (class :provider-pod-surface/AiueosArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:provider-pod-surface/DomainGovernedArtifact])
+    (:primary-key :provider-pod-surface/artifactId)
+    (:required [:provider-pod-surface/artifactId :provider-pod-surface/artifactType :provider-pod-surface/filePath :provider-pod-surface/buildVersion :provider-pod-surface/isProvenanceTracked :provider-pod-surface/compiledAt :provider-pod-surface/surfaceId])
+    (:invariant "artifact.isProvenanceTracked == true implies artifact.artifactType in ['wasm', 'provenance', 'publication']")
+    (:meaning "Ensures every AIUEOS artifact has a verifiable provenance link back to its source surface definition."))
+
+  (class :provider-pod-surface/McpComponent
+    (:extends [:kotoba/Resource])
+    (:implements [:provider-pod-surface/DomainGovernedArtifact])
+    (:primary-key :provider-pod-surface/componentId)
+    (:required [:provider-pod-surface/componentId :provider-pod-surface/componentName :provider-pod-surface/runtimeTarget :provider-pod-surface/entryPoint :provider-pod-surface/hasXrpcProxy :provider-pod-surface/lastDeployedAt])
+    (:invariant "mcpComponent.hasXrpcProxy == true implies exists parityCheck where parityCheck.checkResult == 'pass'")
+    (:meaning "Guarantees that the MCP component and the ClojureScript surface produce equivalent rendered output before deployment."))
+
+  (class :provider-pod-surface/SurfacePublication
+    (:extends [:kotoba/Resource])
+    (:implements [:provider-pod-surface/DomainGovernedArtifact])
+    (:primary-key :provider-pod-surface/publicationId)
+    (:required [:provider-pod-surface/publicationId :provider-pod-surface/publicationVersion :provider-pod-surface/registryEndpoint :provider-pod-surface/isApproved :provider-pod-surface/publishedAt :provider-pod-surface/provenanceHash :provider-pod-surface/surfaceId])
+    (:invariant "migration.sourceWave < migration.targetWave and migration.targetWave - migration.sourceWave <= 2")
+    (:meaning "Enforces that migrations within the provider pod are ordered by wave number and cannot skip waves."))
+
+  (class :provider-pod-surface/MigrationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:provider-pod-surface/DomainGovernedArtifact])
+    (:primary-key :provider-pod-surface/migrationId)
+    (:required [:provider-pod-surface/migrationId :provider-pod-surface/migrationTitle :provider-pod-surface/sourceWave :provider-pod-surface/targetWave :provider-pod-surface/isComplete :provider-pod-surface/completedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record tracking migration state and TODO items for evolving the provider pod surface between versions."))
+
+  (class :provider-pod-surface/SurfaceParityCheck
+    (:extends [:kotoba/Resource])
+    (:implements [:provider-pod-surface/DomainGovernedArtifact])
+    (:primary-key :provider-pod-surface/parityCheckId)
+    (:required [:provider-pod-surface/parityCheckId :provider-pod-surface/checkResult :provider-pod-surface/diffCount :provider-pod-surface/coveragePercent :provider-pod-surface/ranAt :provider-pod-surface/isBlocking])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A test record verifying that the ClojureScript surface and its MCP component render equivalent output."))
+
+  (relation :provider-pod-surface/surfaceHasAiueosArtifact
+    (:from :provider-pod-surface/ProviderPodSurface)
+    (:to :provider-pod-surface/AiueosArtifact)
+    (:foreign-key :provider-pod-surface/surfaceId))
+
+  (relation :provider-pod-surface/surfaceHasPublication
+    (:from :provider-pod-surface/ProviderPodSurface)
+    (:to :provider-pod-surface/SurfacePublication)
+    (:foreign-key :provider-pod-surface/surfaceId))
+
+  (relation :provider-pod-surface/mcpComponentServesSurface
+    (:from :provider-pod-surface/McpComponent)
+    (:to :provider-pod-surface/ProviderPodSurface)
+    (:foreign-key :provider-pod-surface/componentId))
+
+  (relation :provider-pod-surface/migrationCoversSurface
+    (:from :provider-pod-surface/MigrationRecord)
+    (:to :provider-pod-surface/ProviderPodSurface)
+    (:foreign-key :provider-pod-surface/migrationId))
+
+  (relation :provider-pod-surface/parityCheckValidatesSurface
+    (:from :provider-pod-surface/SurfaceParityCheck)
+    (:to :provider-pod-surface/ProviderPodSurface)
+    (:foreign-key :provider-pod-surface/parityCheckId))
+
+  (action :provider-pod-surface/publish-surface
+    (:target :provider-pod-surface/SurfacePublication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new SurfacePublication record and marks the associated ProviderPodSurface as published."))
+
+  (action :provider-pod-surface/approve-publication
+    (:target :provider-pod-surface/SurfacePublication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets the isApproved flag to true on a SurfacePublication after governance review."))
+
+  (action :provider-pod-surface/run-parity-check
+    (:target :provider-pod-surface/SurfaceParityCheck)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes a surface parity test between the ClojureScript surface and its MCP component rendering."))
+
+  (action :provider-pod-surface/complete-migration
+    (:target :provider-pod-surface/MigrationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a MigrationRecord as complete and records the completion timestamp."))
+
+  (action :provider-pod-surface/register-aiueos-artifact
+    (:target :provider-pod-surface/AiueosArtifact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new AIUEOS artifact (WASM, EDN, or provenance) into the ontology with build metadata."))
+
+)
