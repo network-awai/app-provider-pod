@@ -17,25 +17,44 @@ import type {
 
 export namespace SurfacePublication {
   export type PropertyKeys =
+    | 'approvedAt'
+    | 'approvedBy'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isApproved'
-    | 'provenanceHash'
-    | 'publicationId'
-    | 'publicationVersion'
+    | 'ontologyVerificationState'
+    | 'publicationDigest'
     | 'publishedAt'
-    | 'registryEndpoint'
-    | 'surfaceId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly publishedSurface: $SingleLinkAccessor<ProviderPodSurface>;
+    readonly publications: $SingleLinkAccessor<ProviderPodSurface>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ApprovedAt'
+     */
+    readonly approvedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ApprovedBy'
+     */
+    readonly approvedBy: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,6 +70,12 @@ export namespace SurfacePublication {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -63,27 +88,15 @@ export namespace SurfacePublication {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProvenanceHash'
+     *   display name: 'PublicationDigest'
      */
-    readonly provenanceHash: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'PublicationId'
-     */
-    readonly publicationId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'PublicationVersion'
-     */
-    readonly publicationVersion: $PropType['string'] | undefined;
+    readonly publicationDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,15 +106,9 @@ export namespace SurfacePublication {
     /**
      *   property status: active
      *
-     *   display name: 'RegistryEndpoint'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registryEndpoint: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SurfaceId'
-     */
-    readonly surfaceId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +142,16 @@ export interface SurfacePublication extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SurfacePublication';
-  primaryKeyApiName: 'publicationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SurfacePublication.ObjectSet;
     props: SurfacePublication.Props;
     linksType: SurfacePublication.Links;
     strictProps: SurfacePublication.StrictProps;
-    requiredProps: 'publicationId';
+    requiredProps: 'entityId';
     apiName: 'SurfacePublication';
-    description: 'A publication record that registers a provider pod surface in the network-awai registry with provenance and versioning.';
+    description: 'A publication event recording the approval and deployment of a provider-pod surface version.';
     displayName: 'Surface Publication';
     icon: {
       type: 'blueprint';
@@ -153,18 +160,36 @@ export interface SurfacePublication extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      publishedSurface: $ObjectMetadata.Link<ProviderPodSurface, false>;
+      publications: $ObjectMetadata.Link<ProviderPodSurface, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'publicationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ApprovedAt'
+       */
+      approvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ApprovedBy'
+       */
+      approvedBy: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,6 +205,12 @@ export interface SurfacePublication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -192,27 +223,15 @@ export interface SurfacePublication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProvenanceHash'
+       *   display name: 'PublicationDigest'
        */
-      provenanceHash: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PublicationId'
-       */
-      publicationId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PublicationVersion'
-       */
-      publicationVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      publicationDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,15 +241,9 @@ export interface SurfacePublication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RegistryEndpoint'
+       *   display name: 'RepositoryAnchorId'
        */
-      registryEndpoint: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SurfaceId'
-       */
-      surfaceId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +259,7 @@ export interface SurfacePublication extends $ObjectTypeDefinition {
     };
     rid: 'ri.SurfacePublication';
     status: 'ACTIVE';
-    titleProperty: 'publicationId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +269,7 @@ export const SurfacePublication = {
   type: 'object',
   apiName: 'SurfacePublication',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'publicationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SurfacePublication',

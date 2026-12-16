@@ -3,8 +3,30 @@ export const ONTOLOGY_RID = "ri.ontology.main.ontology.network-awai-app-provider
 export const ONTOLOGY_NAMESPACE = "network.awai.providerpodsurface" as const;
 export const ONTOLOGY_API_NAME = "networkAwaiAppProviderPod" as const;
 export const ONTOLOGY_DISPLAY_NAME = "Provider Pod Surface Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for managing provider pod surfaces, AIUEOS artifacts, MCP components, and their publication lifecycle within the network-awai ecosystem." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_SUMMARY = "Ontology governing AIUEOS provider-pod surface artifacts, MCP components, migration records, and publication workflows for the network-awai app-provider-pod repository." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "providerPodSurfaceToRepositoryAnchor",
+    "fromObject": "AiueosArtifact",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "providerPodSurfaceToCanonicalParent",
+    "fromObject": "AiueosArtifact",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 2 as const;
 export const SDK_PACKAGE_NAME = "@itonami/provider-pod-surface-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -17,33 +39,33 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "ProviderPodSurface": "surfaceId",
-  "AiueosArtifact": "artifactId",
-  "McpComponent": "componentId",
-  "SurfacePublication": "publicationId",
-  "MigrationRecord": "migrationId",
-  "SurfaceParityCheck": "parityCheckId"
+  "AiueosArtifact": "entityId",
+  "McpComponent": "entityId",
+  "MigrationRecord": "entityId",
+  "ProviderPodSurface": "entityId",
+  "SurfaceParityCheck": "entityId",
+  "SurfacePublication": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
-  "publish-surface": {
-    "objectType": "SurfacePublication",
-    "primaryKey": "publicationId"
-  },
-  "approve-publication": {
-    "objectType": "SurfacePublication",
-    "primaryKey": "publicationId"
+  "register-aiueos-artifact": {
+    "objectType": "AiueosArtifact",
+    "primaryKey": "entityId"
   },
   "run-parity-check": {
     "objectType": "SurfaceParityCheck",
-    "primaryKey": "parityCheckId"
+    "primaryKey": "entityId"
+  },
+  "approve-publication": {
+    "objectType": "SurfacePublication",
+    "primaryKey": "entityId"
+  },
+  "publish-surface": {
+    "objectType": "ProviderPodSurface",
+    "primaryKey": "entityId"
   },
   "complete-migration": {
     "objectType": "MigrationRecord",
-    "primaryKey": "migrationId"
-  },
-  "register-aiueos-artifact": {
-    "objectType": "AiueosArtifact",
-    "primaryKey": "artifactId"
+    "primaryKey": "entityId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

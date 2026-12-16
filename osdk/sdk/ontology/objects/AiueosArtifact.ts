@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ProviderPodSurface } from './ProviderPodSurface.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,49 +19,47 @@ import type {
 
 export namespace AiueosArtifact {
   export type PropertyKeys =
-    | 'artifactId'
-    | 'artifactType'
-    | 'buildVersion'
-    | 'compiledAt'
+    | 'artifactFormat'
+    | 'artifactPath'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'filePath'
     | 'governanceStatus'
-    | 'isProvenanceTracked'
-    | 'surfaceId'
+    | 'ontologyVerificationState'
+    | 'provenanceLinked'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
+    | 'sha256Digest'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly owningSurface: $SingleLinkAccessor<ProviderPodSurface>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly containedArtifacts: $SingleLinkAccessor<ProviderPodSurface>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactId'
+     *   display name: 'ArtifactFormat'
      */
-    readonly artifactId: $PropType['string'];
+    readonly artifactFormat: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactType'
+     *   display name: 'ArtifactPath'
      */
-    readonly artifactType: $PropType['string'] | undefined;
+    readonly artifactPath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BuildVersion'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly buildVersion: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CompiledAt'
-     */
-    readonly compiledAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,15 +75,15 @@ export namespace AiueosArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EntityId'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'FilePath'
+     *   display name: 'ExecutionMode'
      */
-    readonly filePath: $PropType['string'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,15 +93,33 @@ export namespace AiueosArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'IsProvenanceTracked'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isProvenanceTracked: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SurfaceId'
+     *   display name: 'ProvenanceLinked'
      */
-    readonly surfaceId: $PropType['string'] | undefined;
+    readonly provenanceLinked: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Sha256Digest'
+     */
+    readonly sha256Digest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +153,16 @@ export interface AiueosArtifact extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'AiueosArtifact';
-  primaryKeyApiName: 'artifactId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: AiueosArtifact.ObjectSet;
     props: AiueosArtifact.Props;
     linksType: AiueosArtifact.Links;
     strictProps: AiueosArtifact.StrictProps;
-    requiredProps: 'artifactId';
+    requiredProps: 'entityId';
     apiName: 'AiueosArtifact';
-    description: 'An AIUEOS-compiled artifact (WASM, EDN, or provenance record) produced by the provider pod build pipeline.';
+    description: 'A versioned AIUEOS surface artifact (EDN, CLJK, or WASM) registered in the provider-pod repository.';
     displayName: 'AIUEOS Artifact';
     icon: {
       type: 'blueprint';
@@ -153,42 +171,38 @@ export interface AiueosArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      owningSurface: $ObjectMetadata.Link<ProviderPodSurface, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      containedArtifacts: $ObjectMetadata.Link<ProviderPodSurface, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'artifactId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactId'
+       *   display name: 'ArtifactFormat'
        */
-      artifactId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      artifactFormat: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactType'
+       *   display name: 'ArtifactPath'
        */
-      artifactType: $PropertyDef<'string', 'nullable', 'single'>;
+      artifactPath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BuildVersion'
+       *   display name: 'CanonicalTargetId'
        */
-      buildVersion: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CompiledAt'
-       */
-      compiledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,15 +218,15 @@ export interface AiueosArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EntityId'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FilePath'
+       *   display name: 'ExecutionMode'
        */
-      filePath: $PropertyDef<'string', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,15 +236,33 @@ export interface AiueosArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsProvenanceTracked'
+       *   display name: 'OntologyVerificationState'
        */
-      isProvenanceTracked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SurfaceId'
+       *   display name: 'ProvenanceLinked'
        */
-      surfaceId: $PropertyDef<'string', 'nullable', 'single'>;
+      provenanceLinked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Sha256Digest'
+       */
+      sha256Digest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +278,7 @@ export interface AiueosArtifact extends $ObjectTypeDefinition {
     };
     rid: 'ri.AiueosArtifact';
     status: 'ACTIVE';
-    titleProperty: 'artifactId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +288,7 @@ export const AiueosArtifact = {
   type: 'object',
   apiName: 'AiueosArtifact',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'artifactId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.AiueosArtifact',

@@ -11,29 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerAiueosArtifact {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    artifactId: {
-      displayName: 'ArtifactId';
+    artifactFormat: {
+      displayName: 'ArtifactFormat';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    artifactType: {
-      displayName: 'ArtifactType';
+    artifactPath: {
+      displayName: 'ArtifactPath';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    buildVersion: {
-      displayName: 'BuildVersion';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    compiledAt: {
-      displayName: 'CompiledAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,14 +41,14 @@ export namespace registerAiueosArtifact {
       nullable: false;
       type: 'boolean';
     };
-    executionMode: {
-      displayName: 'ExecutionMode';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    filePath: {
-      displayName: 'FilePath';
+    executionMode: {
+      displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -65,16 +59,34 @@ export namespace registerAiueosArtifact {
       nullable: false;
       type: 'string';
     };
-    isProvenanceTracked: {
-      displayName: 'IsProvenanceTracked';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    provenanceLinked: {
+      displayName: 'ProvenanceLinked';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    surfaceId: {
-      displayName: 'SurfaceId';
+    registeredAt: {
+      displayName: 'RegisteredAt';
       multiplicity: false;
       nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sha256Digest: {
+      displayName: 'Sha256Digest';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -92,30 +104,34 @@ export namespace registerAiueosArtifact {
   };
 
   /**
-   * Registers a new AIUEOS artifact (WASM, EDN, or provenance) into the ontology with build metadata.
+   * Register a new AIUEOS surface artifact (EDN, CLJK, or WASM) with provenance tracking.
    */
   export interface Params {
-    readonly artifactId: ActionParam.PrimitiveType<'string'>;
+    readonly artifactFormat: ActionParam.PrimitiveType<'string'>;
 
-    readonly artifactType: ActionParam.PrimitiveType<'string'>;
+    readonly artifactPath: ActionParam.PrimitiveType<'string'>;
 
-    readonly buildVersion: ActionParam.PrimitiveType<'string'>;
-
-    readonly compiledAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly filePath: ActionParam.PrimitiveType<'string'>;
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isProvenanceTracked?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly surfaceId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly provenanceLinked?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sha256Digest: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace registerAiueosArtifact {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new AIUEOS artifact (WASM, EDN, or provenance) into the ontology with build metadata.
+     * Register a new AIUEOS surface artifact (EDN, CLJK, or WASM) with provenance tracking.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerAiueosArtifact.Params,
@@ -140,30 +156,32 @@ export namespace registerAiueosArtifact {
 }
 
 /**
- * Registers a new AIUEOS artifact (WASM, EDN, or provenance) into the ontology with build metadata.
+ * Register a new AIUEOS surface artifact (EDN, CLJK, or WASM) with provenance tracking.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} artifactId
- * @param {ActionParam.PrimitiveType<"string">} artifactType
- * @param {ActionParam.PrimitiveType<"string">} buildVersion
- * @param {ActionParam.PrimitiveType<"timestamp">} [compiledAt]
+ * @param {ActionParam.PrimitiveType<"string">} artifactFormat
+ * @param {ActionParam.PrimitiveType<"string">} artifactPath
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} filePath
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isProvenanceTracked]
- * @param {ActionParam.PrimitiveType<"string">} [surfaceId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"boolean">} [provenanceLinked]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sha256Digest
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerAiueosArtifact extends ActionDefinition<registerAiueosArtifact.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerAiueosArtifact';
-    description: 'Registers a new AIUEOS artifact (WASM, EDN, or provenance) into the ontology with build metadata.';
+    description: 'Register a new AIUEOS surface artifact (EDN, CLJK, or WASM) with provenance tracking.';
     displayName: 'Register AIUEOS Artifact';
     modifiedEntities: {
       AiueosArtifact: {

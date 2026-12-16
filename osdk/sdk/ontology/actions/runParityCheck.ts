@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace runParityCheck {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    checkResult: {
-      displayName: 'CheckResult';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    coveragePercent: {
-      displayName: 'CoveragePercent';
+    checkTimestamp: {
+      displayName: 'CheckTimestamp';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'timestamp';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -29,23 +29,29 @@ export namespace runParityCheck {
       nullable: false;
       type: 'timestamp';
     };
-    diffCount: {
-      displayName: 'DiffCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    failedAssertions: {
+      displayName: 'FailedAssertions';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -59,17 +65,29 @@ export namespace runParityCheck {
       nullable: true;
       type: 'boolean';
     };
-    parityCheckId: {
-      displayName: 'ParityCheckId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    ranAt: {
-      displayName: 'RanAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    passRate: {
+      displayName: 'PassRate';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    totalAssertions: {
+      displayName: 'TotalAssertions';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +104,34 @@ export namespace runParityCheck {
   };
 
   /**
-   * Executes a surface parity test between the ClojureScript surface and its MCP component rendering.
+   * Execute a surface parity test suite comparing ClojureScript and TypeScript implementations.
    */
   export interface Params {
-    readonly checkResult: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly coveragePercent: ActionParam.PrimitiveType<'double'>;
+    readonly checkTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly diffCount: ActionParam.PrimitiveType<'integer'>;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly failedAssertions?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isBlocking?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly parityCheckId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly ranAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly passRate: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly totalAssertions: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace runParityCheck {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Executes a surface parity test between the ClojureScript surface and its MCP component rendering.
+     * Execute a surface parity test suite comparing ClojureScript and TypeScript implementations.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runParityCheck.Params,
@@ -132,30 +156,33 @@ export namespace runParityCheck {
 }
 
 /**
- * Executes a surface parity test between the ClojureScript surface and its MCP component rendering.
+ * Execute a surface parity test suite comparing ClojureScript and TypeScript implementations.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} checkResult
- * @param {ActionParam.PrimitiveType<"double">} coveragePercent
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} checkTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} diffCount
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"integer">} [failedAssertions]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isBlocking]
- * @param {ActionParam.PrimitiveType<"string">} parityCheckId
- * @param {ActionParam.PrimitiveType<"timestamp">} [ranAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} passRate
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} totalAssertions
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface runParityCheck extends ActionDefinition<runParityCheck.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runParityCheck';
-    description: 'Executes a surface parity test between the ClojureScript surface and its MCP component rendering.';
-    displayName: 'Run Parity Check';
+    description: 'Execute a surface parity test suite comparing ClojureScript and TypeScript implementations.';
+    displayName: 'Run Surface Parity Check';
     modifiedEntities: {
       SurfaceParityCheck: {
         created: true;
