@@ -2,10 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { AiueosArtifact } from './AiueosArtifact.js';
-import type { SurfacePublication } from './SurfacePublication.js';
 import type { McpComponent } from './McpComponent.js';
+import type { SurfacePublication } from './SurfacePublication.js';
 import type { MigrationRecord } from './MigrationRecord.js';
-import type { SurfaceParityCheck } from './SurfaceParityCheck.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,37 +20,36 @@ import type {
 
 export namespace ProviderPodSurface {
   export type PropertyKeys =
-    | 'componentId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPublished'
-    | 'lastCompiledAt'
-    | 'migrationId'
-    | 'parityCheckId'
-    | 'sourceEdnPath'
-    | 'surfaceId'
-    | 'surfaceName'
+    | 'isPublicationApproved'
+    | 'lastPublishedAt'
+    | 'ontologyVerificationState'
+    | 'publicationDigest'
+    | 'repositoryAnchorId'
+    | 'surfaceEdnPath'
     | 'updatedAt'
     | 'validationDigest'
-    | 'wasmArtifactPath';
+    | 'wasmPublicationPath';
 
   export interface Links {
-    readonly aiueosArtifacts: AiueosArtifact.ObjectSet;
-    readonly checkingParity: $SingleLinkAccessor<SurfaceParityCheck>;
-    readonly publications: SurfacePublication.ObjectSet;
-    readonly relatedMigration: $SingleLinkAccessor<MigrationRecord>;
-    readonly servingComponent: $SingleLinkAccessor<McpComponent>;
+    readonly coveredSurfaces: $SingleLinkAccessor<MigrationRecord>;
+    readonly surface: AiueosArtifact.ObjectSet;
+    readonly surfaceViaSurfaceHasComponent: McpComponent.ObjectSet;
+    readonly surfaceViaSurfaceHasPublication: SurfacePublication.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComponentId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly componentId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,6 +65,12 @@ export namespace ProviderPodSurface {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -79,45 +83,39 @@ export namespace ProviderPodSurface {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublished'
+     *   display name: 'IsPublicationApproved'
      */
-    readonly isPublished: $PropType['boolean'] | undefined;
+    readonly isPublicationApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastCompiledAt'
+     *   display name: 'LastPublishedAt'
      */
-    readonly lastCompiledAt: $PropType['timestamp'] | undefined;
+    readonly lastPublishedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MigrationId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly migrationId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParityCheckId'
+     *   display name: 'PublicationDigest'
      */
-    readonly parityCheckId: $PropType['string'] | undefined;
+    readonly publicationDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceEdnPath'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceEdnPath: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SurfaceId'
+     *   display name: 'SurfaceEdnPath'
      */
-    readonly surfaceId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'SurfaceName'
-     */
-    readonly surfaceName: $PropType['string'] | undefined;
+    readonly surfaceEdnPath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -133,9 +131,9 @@ export namespace ProviderPodSurface {
     /**
      *   property status: active
      *
-     *   display name: 'WasmArtifactPath'
+     *   display name: 'WasmPublicationPath'
      */
-    readonly wasmArtifactPath: $PropType['string'] | undefined;
+    readonly wasmPublicationPath: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -157,16 +155,16 @@ export interface ProviderPodSurface extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ProviderPodSurface';
-  primaryKeyApiName: 'surfaceId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ProviderPodSurface.ObjectSet;
     props: ProviderPodSurface.Props;
     linksType: ProviderPodSurface.Links;
     strictProps: ProviderPodSurface.StrictProps;
-    requiredProps: 'surfaceId';
+    requiredProps: 'entityId';
     apiName: 'ProviderPodSurface';
-    description: "A rendered surface artifact representing a provider pod's user-facing interface, compiled from ClojureScript to WASM.";
+    description: 'The canonical surface definition for the provider-pod, aggregating artifacts, components, and publications.';
     displayName: 'Provider Pod Surface';
     icon: {
       type: 'blueprint';
@@ -175,28 +173,27 @@ export interface ProviderPodSurface extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      aiueosArtifacts: $ObjectMetadata.Link<AiueosArtifact, true>;
-      checkingParity: $ObjectMetadata.Link<SurfaceParityCheck, false>;
-      publications: $ObjectMetadata.Link<SurfacePublication, true>;
-      relatedMigration: $ObjectMetadata.Link<MigrationRecord, false>;
-      servingComponent: $ObjectMetadata.Link<McpComponent, false>;
+      coveredSurfaces: $ObjectMetadata.Link<MigrationRecord, false>;
+      surface: $ObjectMetadata.Link<AiueosArtifact, true>;
+      surfaceViaSurfaceHasComponent: $ObjectMetadata.Link<McpComponent, true>;
+      surfaceViaSurfaceHasPublication: $ObjectMetadata.Link<SurfacePublication, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'surfaceId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ComponentId'
+       *   display name: 'CanonicalTargetId'
        */
-      componentId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,6 +209,12 @@ export interface ProviderPodSurface extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -224,45 +227,39 @@ export interface ProviderPodSurface extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublished'
+       *   display name: 'IsPublicationApproved'
        */
-      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isPublicationApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastCompiledAt'
+       *   display name: 'LastPublishedAt'
        */
-      lastCompiledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastPublishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MigrationId'
+       *   display name: 'OntologyVerificationState'
        */
-      migrationId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParityCheckId'
+       *   display name: 'PublicationDigest'
        */
-      parityCheckId: $PropertyDef<'string', 'nullable', 'single'>;
+      publicationDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceEdnPath'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceEdnPath: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SurfaceId'
+       *   display name: 'SurfaceEdnPath'
        */
-      surfaceId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SurfaceName'
-       */
-      surfaceName: $PropertyDef<'string', 'nullable', 'single'>;
+      surfaceEdnPath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -278,13 +275,13 @@ export interface ProviderPodSurface extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WasmArtifactPath'
+       *   display name: 'WasmPublicationPath'
        */
-      wasmArtifactPath: $PropertyDef<'string', 'nullable', 'single'>;
+      wasmPublicationPath: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.ProviderPodSurface';
     status: 'ACTIVE';
-    titleProperty: 'surfaceId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -294,7 +291,7 @@ export const ProviderPodSurface = {
   type: 'object',
   apiName: 'ProviderPodSurface',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'surfaceId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ProviderPodSurface',

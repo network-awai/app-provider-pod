@@ -1,0 +1,24 @@
+; Markdown Documentation OaC Manifest for network-awai/app-provider-pod
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology network.awai.providerpodsurface.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "network-awai/app-provider-pod")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 2)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "MIGRATION-TODO.md")
+    (:md/role :doc)
+    (:md/bytes 583)
+    (:md/sha256 "1a163423c5f701e88dfa8dee4f3db4807c6aed1de9fc0334486bad4ce6a013cb"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/providerpod-surface-aiueos-dapp.md")
+    (:md/role :doc)
+    (:md/bytes 2320)
+    (:md/sha256 "c18710ea83e0d44689e8fb618a77345f119c3944f866e217dde6ff34402d8891"))
+
+)

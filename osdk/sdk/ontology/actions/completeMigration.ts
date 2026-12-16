@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace completeMigration {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     completedAt: {
       displayName: 'CompletedAt';
       multiplicity: false;
@@ -28,6 +34,12 @@ export namespace completeMigration {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,29 +59,35 @@ export namespace completeMigration {
       nullable: true;
       type: 'boolean';
     };
-    migrationId: {
-      displayName: 'MigrationId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    migrationTitle: {
-      displayName: 'MigrationTitle';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    sourceWave: {
-      displayName: 'SourceWave';
+    migrationWave: {
+      displayName: 'MigrationWave';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    targetWave: {
-      displayName: 'TargetWave';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceFormat: {
+      displayName: 'SourceFormat';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
+    };
+    targetFormat: {
+      displayName: 'TargetFormat';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,14 +104,18 @@ export namespace completeMigration {
   };
 
   /**
-   * Marks a MigrationRecord as complete and records the completion timestamp.
+   * Mark a migration wave as complete and advance to the next migration step.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -101,13 +123,15 @@ export namespace completeMigration {
 
     readonly isComplete?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly migrationId: ActionParam.PrimitiveType<'string'>;
+    readonly migrationWave: ActionParam.PrimitiveType<'integer'>;
 
-    readonly migrationTitle: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceWave: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly targetWave: ActionParam.PrimitiveType<'integer'>;
+    readonly sourceFormat: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetFormat: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace completeMigration {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a MigrationRecord as complete and records the completion timestamp.
+     * Mark a migration wave as complete and advance to the next migration step.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: completeMigration.Params,
@@ -132,30 +156,33 @@ export namespace completeMigration {
 }
 
 /**
- * Marks a MigrationRecord as complete and records the completion timestamp.
+ * Mark a migration wave as complete and advance to the next migration step.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isComplete]
- * @param {ActionParam.PrimitiveType<"string">} migrationId
- * @param {ActionParam.PrimitiveType<"string">} migrationTitle
- * @param {ActionParam.PrimitiveType<"integer">} sourceWave
- * @param {ActionParam.PrimitiveType<"integer">} targetWave
+ * @param {ActionParam.PrimitiveType<"integer">} migrationWave
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceFormat
+ * @param {ActionParam.PrimitiveType<"string">} targetFormat
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface completeMigration extends ActionDefinition<completeMigration.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'completeMigration';
-    description: 'Marks a MigrationRecord as complete and records the completion timestamp.';
-    displayName: 'Complete Migration';
+    description: 'Mark a migration wave as complete and advance to the next migration step.';
+    displayName: 'Complete Migration Step';
     modifiedEntities: {
       MigrationRecord: {
         created: true;

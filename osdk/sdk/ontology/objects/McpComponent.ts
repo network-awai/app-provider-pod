@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ProviderPodSurface } from './ProviderPodSurface.js';
+import type { SurfaceParityCheck } from './SurfaceParityCheck.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +18,40 @@ import type {
 
 export namespace McpComponent {
   export type PropertyKeys =
-    | 'componentId'
+    | 'buildToolchain'
+    | 'canonicalTargetId'
     | 'componentName'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'entryPoint'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasXrpcProxy'
-    | 'lastDeployedAt'
-    | 'runtimeTarget'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'parityScore'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly servedSurfaces: ProviderPodSurface.ObjectSet;
+    readonly component: SurfaceParityCheck.ObjectSet;
+    readonly components: $SingleLinkAccessor<ProviderPodSurface>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComponentId'
+     *   display name: 'BuildToolchain'
      */
-    readonly componentId: $PropType['string'];
+    readonly buildToolchain: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,6 +73,12 @@ export namespace McpComponent {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'EntryPoint'
      */
     readonly entryPoint: $PropType['string'] | undefined;
@@ -80,21 +97,27 @@ export namespace McpComponent {
     /**
      *   property status: active
      *
-     *   display name: 'HasXrpcProxy'
+     *   display name: 'IsActive'
      */
-    readonly hasXrpcProxy: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastDeployedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastDeployedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuntimeTarget'
+     *   display name: 'ParityScore'
      */
-    readonly runtimeTarget: $PropType['string'] | undefined;
+    readonly parityScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +151,16 @@ export interface McpComponent extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'McpComponent';
-  primaryKeyApiName: 'componentId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: McpComponent.ObjectSet;
     props: McpComponent.Props;
     linksType: McpComponent.Links;
     strictProps: McpComponent.StrictProps;
-    requiredProps: 'componentId';
+    requiredProps: 'entityId';
     apiName: 'McpComponent';
-    description: 'A Model Context Protocol component providing appview rendering and XRPC proxy capabilities for the provider pod.';
+    description: 'An MCP (Model Context Protocol) component built from ClojureScript or TypeScript for the provider-pod surface.';
     displayName: 'MCP Component';
     icon: {
       type: 'blueprint';
@@ -146,24 +169,31 @@ export interface McpComponent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      servedSurfaces: $ObjectMetadata.Link<ProviderPodSurface, true>;
+      component: $ObjectMetadata.Link<SurfaceParityCheck, true>;
+      components: $ObjectMetadata.Link<ProviderPodSurface, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'componentId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ComponentId'
+       *   display name: 'BuildToolchain'
        */
-      componentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      buildToolchain: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,6 +215,12 @@ export interface McpComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EntryPoint'
        */
       entryPoint: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,21 +239,27 @@ export interface McpComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasXrpcProxy'
+       *   display name: 'IsActive'
        */
-      hasXrpcProxy: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastDeployedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastDeployedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuntimeTarget'
+       *   display name: 'ParityScore'
        */
-      runtimeTarget: $PropertyDef<'string', 'nullable', 'single'>;
+      parityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +275,7 @@ export interface McpComponent extends $ObjectTypeDefinition {
     };
     rid: 'ri.McpComponent';
     status: 'ACTIVE';
-    titleProperty: 'componentId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +285,7 @@ export const McpComponent = {
   type: 'object',
   apiName: 'McpComponent',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'componentId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.McpComponent',

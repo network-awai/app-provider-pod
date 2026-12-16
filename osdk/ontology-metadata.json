@@ -2,8 +2,8 @@
   "actionTypes": {
     "approve-publication": {
       "apiName": "approve-publication",
-      "description": "Sets the isApproved flag to true on a SurfacePublication after governance review.",
-      "displayName": "Approve Publication",
+      "description": "Approve a pending surface publication for deployment, enforcing egress policy checks.",
+      "displayName": "Approve Surface Publication",
       "operations": [
         {
           "objectTypeApiName": "SurfacePublication",
@@ -11,6 +11,33 @@
         }
       ],
       "parameters": {
+        "approvedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ApprovedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "approvedBy": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ApprovedBy",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -26,6 +53,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -91,39 +127,21 @@
             }
           }
         },
-        "isApproved": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsApproved",
-          "required": true,
-          "typeClasses": []
-        },
-        "provenanceHash": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProvenanceHash",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "publicationId": {
+        "publicationDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PublicationId",
-          "required": true,
-          "typeClasses": []
-        },
-        "publicationVersion": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PublicationVersion",
+          "displayName": "PublicationDigest",
           "required": true,
           "typeClasses": []
         },
@@ -136,21 +154,12 @@
           "required": false,
           "typeClasses": []
         },
-        "registryEndpoint": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RegistryEndpoint",
-          "required": true,
-          "typeClasses": []
-        },
-        "surfaceId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SurfaceId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -178,8 +187,8 @@
     },
     "complete-migration": {
       "apiName": "complete-migration",
-      "description": "Marks a MigrationRecord as complete and records the completion timestamp.",
-      "displayName": "Complete Migration",
+      "description": "Mark a migration wave as complete and advance to the next migration step.",
+      "displayName": "Complete Migration Step",
       "operations": [
         {
           "objectTypeApiName": "MigrationRecord",
@@ -187,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "completedAt": {
           "dataType": {
             "type": "timestamp"
@@ -211,6 +229,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -285,39 +312,48 @@
           "required": false,
           "typeClasses": []
         },
-        "migrationId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "MigrationId",
-          "required": true,
-          "typeClasses": []
-        },
-        "migrationTitle": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "MigrationTitle",
-          "required": true,
-          "typeClasses": []
-        },
-        "sourceWave": {
+        "migrationWave": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "SourceWave",
+          "displayName": "MigrationWave",
           "required": true,
           "typeClasses": []
         },
-        "targetWave": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "TargetWave",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceFormat": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceFormat",
+          "required": true,
+          "typeClasses": []
+        },
+        "targetFormat": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetFormat",
           "required": true,
           "typeClasses": []
         },
@@ -345,15 +381,24 @@
     },
     "publish-surface": {
       "apiName": "publish-surface",
-      "description": "Creates a new SurfacePublication record and marks the associated ProviderPodSurface as published.",
+      "description": "Publish the approved surface version, updating the publication digest and timestamp.",
       "displayName": "Publish Surface",
       "operations": [
         {
-          "objectTypeApiName": "SurfacePublication",
+          "objectTypeApiName": "ProviderPodSurface",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -369,6 +414,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -434,67 +488,58 @@
             }
           }
         },
-        "isApproved": {
+        "isPublicationApproved": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsApproved",
-          "required": true,
-          "typeClasses": []
-        },
-        "provenanceHash": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ProvenanceHash",
+          "displayName": "IsPublicationApproved",
           "required": false,
           "typeClasses": []
         },
-        "publicationId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PublicationId",
-          "required": true,
-          "typeClasses": []
-        },
-        "publicationVersion": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PublicationVersion",
-          "required": true,
-          "typeClasses": []
-        },
-        "publishedAt": {
+        "lastPublishedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "PublishedAt",
+          "displayName": "LastPublishedAt",
           "required": false,
           "typeClasses": []
         },
-        "registryEndpoint": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RegistryEndpoint",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "publicationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PublicationDigest",
           "required": true,
           "typeClasses": []
         },
-        "surfaceId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SurfaceId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
+          "typeClasses": []
+        },
+        "surfaceEdnPath": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SurfaceEdnPath",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -514,6 +559,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "wasmPublicationPath": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "WasmPublicationPath",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.publish-surface",
@@ -521,7 +575,7 @@
     },
     "register-aiueos-artifact": {
       "apiName": "register-aiueos-artifact",
-      "description": "Registers a new AIUEOS artifact (WASM, EDN, or provenance) into the ontology with build metadata.",
+      "description": "Register a new AIUEOS surface artifact (EDN, CLJK, or WASM) with provenance tracking.",
       "displayName": "Register AIUEOS Artifact",
       "operations": [
         {
@@ -530,39 +584,30 @@
         }
       ],
       "parameters": {
-        "artifactId": {
+        "artifactFormat": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ArtifactId",
+          "displayName": "ArtifactFormat",
           "required": true,
           "typeClasses": []
         },
-        "artifactType": {
+        "artifactPath": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ArtifactType",
+          "displayName": "ArtifactPath",
           "required": true,
           "typeClasses": []
         },
-        "buildVersion": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BuildVersion",
-          "required": true,
-          "typeClasses": []
-        },
-        "compiledAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CompiledAt",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -581,6 +626,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -610,15 +664,6 @@
               }
             }
           }
-        },
-        "filePath": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FilePath",
-          "required": true,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -655,22 +700,49 @@
             }
           }
         },
-        "isProvenanceTracked": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsProvenanceTracked",
-          "required": false,
-          "typeClasses": []
-        },
-        "surfaceId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SurfaceId",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "provenanceLinked": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ProvenanceLinked",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sha256Digest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Sha256Digest",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -697,8 +769,8 @@
     },
     "run-parity-check": {
       "apiName": "run-parity-check",
-      "description": "Executes a surface parity test between the ClojureScript surface and its MCP component rendering.",
-      "displayName": "Run Parity Check",
+      "description": "Execute a surface parity test suite comparing ClojureScript and TypeScript implementations.",
+      "displayName": "Run Surface Parity Check",
       "operations": [
         {
           "objectTypeApiName": "SurfaceParityCheck",
@@ -706,21 +778,21 @@
         }
       ],
       "parameters": {
-        "checkResult": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CheckResult",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "coveragePercent": {
+        "checkTimestamp": {
           "dataType": {
-            "type": "double"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "CoveragePercent",
+          "displayName": "CheckTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -733,21 +805,21 @@
           "required": true,
           "typeClasses": []
         },
-        "diffCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "DiffCount",
-          "required": true,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -777,6 +849,15 @@
               }
             }
           }
+        },
+        "failedAssertions": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "FailedAssertions",
+          "required": false,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -822,22 +903,40 @@
           "required": false,
           "typeClasses": []
         },
-        "parityCheckId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ParityCheckId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "passRate": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "PassRate",
           "required": true,
           "typeClasses": []
         },
-        "ranAt": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RanAt",
+          "displayName": "RepositoryAnchorId",
           "required": false,
+          "typeClasses": []
+        },
+        "totalAssertions": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TotalAssertions",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -865,117 +964,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for network-awai/app-provider-pod under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AiueosArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -984,12 +1075,30 @@
       },
       "linkTypes": [
         {
-          "apiName": "owningSurface",
+          "apiName": "containedArtifacts",
           "cardinality": "ONE",
-          "displayName": "owningSurface",
-          "foreignKeyPropertyApiName": "surfaceId",
-          "linkTypeRid": "ri.ProviderPodSurface.surface-has-aiueos-artifact.AiueosArtifact",
+          "displayName": "containedArtifacts",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ProviderPodSurface.surface-contains-artifact.AiueosArtifact",
           "objectTypeApiName": "ProviderPodSurface",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.provider-pod-surface-to-repository-anchor.AiueosArtifact",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.provider-pod-surface-to-canonical-parent.AiueosArtifact",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -997,7 +1106,7 @@
         "aliases": [],
         "apiName": "AiueosArtifact",
         "datasources": [],
-        "description": "An AIUEOS-compiled artifact (WASM, EDN, or provenance record) produced by the provider pod build pipeline.",
+        "description": "A versioned AIUEOS surface artifact (EDN, CLJK, or WASM) registered in the provider-pod repository.",
         "displayName": "AIUEOS Artifact",
         "icon": {
           "color": "#2D72D2",
@@ -1005,50 +1114,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "artifactId",
+        "primaryKey": "entityId",
         "properties": {
-          "artifactId": {
+          "artifactFormat": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArtifactId",
-            "rid": "ri.AiueosArtifact.artifactId",
+            "displayName": "ArtifactFormat",
+            "rid": "ri.AiueosArtifact.artifactFormat",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "artifactType": {
+          "artifactPath": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArtifactType",
-            "rid": "ri.AiueosArtifact.artifactType",
+            "displayName": "ArtifactPath",
+            "rid": "ri.AiueosArtifact.artifactPath",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "buildVersion": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BuildVersion",
-            "rid": "ri.AiueosArtifact.buildVersion",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "compiledAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CompiledAt",
-            "rid": "ri.AiueosArtifact.compiledAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AiueosArtifact.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1079,24 +1176,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.AiueosArtifact.executionMode",
+            "displayName": "EntityId",
+            "rid": "ri.AiueosArtifact.entityId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "filePath": {
+          "executionMode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FilePath",
-            "rid": "ri.AiueosArtifact.filePath",
+            "displayName": "ExecutionMode",
+            "rid": "ri.AiueosArtifact.executionMode",
             "status": {
               "type": "active"
             },
@@ -1115,24 +1212,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isProvenanceTracked": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsProvenanceTracked",
-            "rid": "ri.AiueosArtifact.isProvenanceTracked",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AiueosArtifact.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "surfaceId": {
+          "provenanceLinked": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ProvenanceLinked",
+            "rid": "ri.AiueosArtifact.provenanceLinked",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.AiueosArtifact.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SurfaceId",
-            "rid": "ri.AiueosArtifact.surfaceId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AiueosArtifact.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sha256Digest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Sha256Digest",
+            "rid": "ri.AiueosArtifact.sha256Digest",
             "status": {
               "type": "active"
             },
@@ -1166,14 +1299,14 @@
         },
         "rid": "ri.AiueosArtifact",
         "status": "ACTIVE",
-        "titleProperty": "artifactId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "McpComponent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1182,11 +1315,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "servedSurfaces",
-          "cardinality": "MANY",
-          "displayName": "servedSurfaces",
-          "linkTypeRid": "ri.McpComponent.mcp-component-serves-surface.ProviderPodSurface",
+          "apiName": "components",
+          "cardinality": "ONE",
+          "displayName": "components",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ProviderPodSurface.surface-has-component.McpComponent",
           "objectTypeApiName": "ProviderPodSurface",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "component",
+          "cardinality": "MANY",
+          "displayName": "component",
+          "linkTypeRid": "ri.McpComponent.component-subject-to-parity-check.SurfaceParityCheck",
+          "objectTypeApiName": "SurfaceParityCheck",
           "status": "ACTIVE"
         }
       ],
@@ -1194,7 +1336,7 @@
         "aliases": [],
         "apiName": "McpComponent",
         "datasources": [],
-        "description": "A Model Context Protocol component providing appview rendering and XRPC proxy capabilities for the provider pod.",
+        "description": "An MCP (Model Context Protocol) component built from ClojureScript or TypeScript for the provider-pod surface.",
         "displayName": "MCP Component",
         "icon": {
           "color": "#2D72D2",
@@ -1202,14 +1344,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "componentId",
+        "primaryKey": "entityId",
         "properties": {
-          "componentId": {
+          "buildToolchain": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ComponentId",
-            "rid": "ri.McpComponent.componentId",
+            "displayName": "BuildToolchain",
+            "rid": "ri.McpComponent.buildToolchain",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.McpComponent.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1252,6 +1406,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.McpComponent.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "entryPoint": {
             "dataType": {
               "type": "string"
@@ -1288,36 +1454,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hasXrpcProxy": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "HasXrpcProxy",
-            "rid": "ri.McpComponent.hasXrpcProxy",
+            "displayName": "IsActive",
+            "rid": "ri.McpComponent.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastDeployedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastDeployedAt",
-            "rid": "ri.McpComponent.lastDeployedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "runtimeTarget": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RuntimeTarget",
-            "rid": "ri.McpComponent.runtimeTarget",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.McpComponent.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "parityScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ParityScore",
+            "rid": "ri.McpComponent.parityScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.McpComponent.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1351,14 +1529,14 @@
         },
         "rid": "ri.McpComponent",
         "status": "ACTIVE",
-        "titleProperty": "componentId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "MigrationRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1367,9 +1545,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "coveredSurfaces",
+          "apiName": "migrationRecord",
           "cardinality": "MANY",
-          "displayName": "coveredSurfaces",
+          "displayName": "migrationRecord",
           "linkTypeRid": "ri.MigrationRecord.migration-covers-surface.ProviderPodSurface",
           "objectTypeApiName": "ProviderPodSurface",
           "status": "ACTIVE"
@@ -1379,7 +1557,7 @@
         "aliases": [],
         "apiName": "MigrationRecord",
         "datasources": [],
-        "description": "A record tracking migration state and TODO items for evolving the provider pod surface between versions.",
+        "description": "A record tracking a migration step from legacy format to the current provider-pod surface structure.",
         "displayName": "Migration Record",
         "icon": {
           "color": "#2D72D2",
@@ -1387,8 +1565,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "migrationId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MigrationRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "completedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1419,6 +1609,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.MigrationRecord.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.MigrationRecord.entityId",
             "status": {
               "type": "active"
             },
@@ -1461,48 +1663,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "migrationId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "MigrationId",
-            "rid": "ri.MigrationRecord.migrationId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "migrationTitle": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "MigrationTitle",
-            "rid": "ri.MigrationRecord.migrationTitle",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sourceWave": {
+          "migrationWave": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "SourceWave",
-            "rid": "ri.MigrationRecord.sourceWave",
+            "displayName": "MigrationWave",
+            "rid": "ri.MigrationRecord.migrationWave",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetWave": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "TargetWave",
-            "rid": "ri.MigrationRecord.targetWave",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MigrationRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MigrationRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceFormat": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceFormat",
+            "rid": "ri.MigrationRecord.sourceFormat",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetFormat": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetFormat",
+            "rid": "ri.MigrationRecord.targetFormat",
             "status": {
               "type": "active"
             },
@@ -1536,14 +1750,14 @@
         },
         "rid": "ri.MigrationRecord",
         "status": "ACTIVE",
-        "titleProperty": "migrationId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ProviderPodSurface": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1552,46 +1766,36 @@
       },
       "linkTypes": [
         {
-          "apiName": "aiueosArtifacts",
+          "apiName": "surface",
           "cardinality": "MANY",
-          "displayName": "aiueosArtifacts",
-          "linkTypeRid": "ri.ProviderPodSurface.surface-has-aiueos-artifact.AiueosArtifact",
+          "displayName": "surface",
+          "linkTypeRid": "ri.ProviderPodSurface.surface-contains-artifact.AiueosArtifact",
           "objectTypeApiName": "AiueosArtifact",
           "status": "ACTIVE"
         },
         {
-          "apiName": "publications",
+          "apiName": "surfaceViaSurfaceHasComponent",
           "cardinality": "MANY",
-          "displayName": "publications",
+          "displayName": "surfaceViaSurfaceHasComponent",
+          "linkTypeRid": "ri.ProviderPodSurface.surface-has-component.McpComponent",
+          "objectTypeApiName": "McpComponent",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "surfaceViaSurfaceHasPublication",
+          "cardinality": "MANY",
+          "displayName": "surfaceViaSurfaceHasPublication",
           "linkTypeRid": "ri.ProviderPodSurface.surface-has-publication.SurfacePublication",
           "objectTypeApiName": "SurfacePublication",
           "status": "ACTIVE"
         },
         {
-          "apiName": "servingComponent",
+          "apiName": "coveredSurfaces",
           "cardinality": "ONE",
-          "displayName": "servingComponent",
-          "foreignKeyPropertyApiName": "componentId",
-          "linkTypeRid": "ri.McpComponent.mcp-component-serves-surface.ProviderPodSurface",
-          "objectTypeApiName": "McpComponent",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "relatedMigration",
-          "cardinality": "ONE",
-          "displayName": "relatedMigration",
-          "foreignKeyPropertyApiName": "migrationId",
+          "displayName": "coveredSurfaces",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.MigrationRecord.migration-covers-surface.ProviderPodSurface",
           "objectTypeApiName": "MigrationRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "checkingParity",
-          "cardinality": "ONE",
-          "displayName": "checkingParity",
-          "foreignKeyPropertyApiName": "parityCheckId",
-          "linkTypeRid": "ri.SurfaceParityCheck.parity-check-validates-surface.ProviderPodSurface",
-          "objectTypeApiName": "SurfaceParityCheck",
           "status": "ACTIVE"
         }
       ],
@@ -1599,7 +1803,7 @@
         "aliases": [],
         "apiName": "ProviderPodSurface",
         "datasources": [],
-        "description": "A rendered surface artifact representing a provider pod's user-facing interface, compiled from ClojureScript to WASM.",
+        "description": "The canonical surface definition for the provider-pod, aggregating artifacts, components, and publications.",
         "displayName": "Provider Pod Surface",
         "icon": {
           "color": "#2D72D2",
@@ -1607,14 +1811,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "surfaceId",
+        "primaryKey": "entityId",
         "properties": {
-          "componentId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ComponentId",
-            "rid": "ri.ProviderPodSurface.componentId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProviderPodSurface.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1645,6 +1849,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ProviderPodSurface.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1669,84 +1885,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPublished": {
+          "isPublicationApproved": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPublished",
-            "rid": "ri.ProviderPodSurface.isPublished",
+            "displayName": "IsPublicationApproved",
+            "rid": "ri.ProviderPodSurface.isPublicationApproved",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastCompiledAt": {
+          "lastPublishedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastCompiledAt",
-            "rid": "ri.ProviderPodSurface.lastCompiledAt",
+            "displayName": "LastPublishedAt",
+            "rid": "ri.ProviderPodSurface.lastPublishedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "migrationId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MigrationId",
-            "rid": "ri.ProviderPodSurface.migrationId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProviderPodSurface.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "parityCheckId": {
+          "publicationDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ParityCheckId",
-            "rid": "ri.ProviderPodSurface.parityCheckId",
+            "displayName": "PublicationDigest",
+            "rid": "ri.ProviderPodSurface.publicationDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceEdnPath": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceEdnPath",
-            "rid": "ri.ProviderPodSurface.sourceEdnPath",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProviderPodSurface.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "surfaceId": {
+          "surfaceEdnPath": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SurfaceId",
-            "rid": "ri.ProviderPodSurface.surfaceId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "surfaceName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SurfaceName",
-            "rid": "ri.ProviderPodSurface.surfaceName",
+            "displayName": "SurfaceEdnPath",
+            "rid": "ri.ProviderPodSurface.surfaceEdnPath",
             "status": {
               "type": "active"
             },
@@ -1777,12 +1981,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "wasmArtifactPath": {
+          "wasmPublicationPath": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "WasmArtifactPath",
-            "rid": "ri.ProviderPodSurface.wasmArtifactPath",
+            "displayName": "WasmPublicationPath",
+            "rid": "ri.ProviderPodSurface.wasmPublicationPath",
             "status": {
               "type": "active"
             },
@@ -1792,14 +1996,14 @@
         },
         "rid": "ri.ProviderPodSurface",
         "status": "ACTIVE",
-        "titleProperty": "surfaceId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SurfaceParityCheck": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1808,11 +2012,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "validatedSurfaces",
-          "cardinality": "MANY",
-          "displayName": "validatedSurfaces",
-          "linkTypeRid": "ri.SurfaceParityCheck.parity-check-validates-surface.ProviderPodSurface",
-          "objectTypeApiName": "ProviderPodSurface",
+          "apiName": "parityChecks",
+          "cardinality": "ONE",
+          "displayName": "parityChecks",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.McpComponent.component-subject-to-parity-check.SurfaceParityCheck",
+          "objectTypeApiName": "McpComponent",
           "status": "ACTIVE"
         }
       ],
@@ -1820,7 +2025,7 @@
         "aliases": [],
         "apiName": "SurfaceParityCheck",
         "datasources": [],
-        "description": "A test record verifying that the ClojureScript surface and its MCP component render equivalent output.",
+        "description": "A test run verifying parity between the ClojureScript surface and the TypeScript MCP component.",
         "displayName": "Surface Parity Check",
         "icon": {
           "color": "#2D72D2",
@@ -1828,26 +2033,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "parityCheckId",
+        "primaryKey": "entityId",
         "properties": {
-          "checkResult": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CheckResult",
-            "rid": "ri.SurfaceParityCheck.checkResult",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SurfaceParityCheck.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "coveragePercent": {
+          "checkTimestamp": {
             "dataType": {
-              "type": "double"
+              "type": "timestamp"
             },
-            "displayName": "CoveragePercent",
-            "rid": "ri.SurfaceParityCheck.coveragePercent",
+            "displayName": "CheckTimestamp",
+            "rid": "ri.SurfaceParityCheck.checkTimestamp",
             "status": {
               "type": "active"
             },
@@ -1866,18 +2071,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "diffCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "DiffCount",
-            "rid": "ri.SurfaceParityCheck.diffCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
@@ -1890,12 +2083,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SurfaceParityCheck.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.SurfaceParityCheck.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "failedAssertions": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "FailedAssertions",
+            "rid": "ri.SurfaceParityCheck.failedAssertions",
             "status": {
               "type": "active"
             },
@@ -1926,24 +2143,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "parityCheckId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ParityCheckId",
-            "rid": "ri.SurfaceParityCheck.parityCheckId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SurfaceParityCheck.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ranAt": {
+          "passRate": {
             "dataType": {
-              "type": "timestamp"
+              "type": "double"
             },
-            "displayName": "RanAt",
-            "rid": "ri.SurfaceParityCheck.ranAt",
+            "displayName": "PassRate",
+            "rid": "ri.SurfaceParityCheck.passRate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SurfaceParityCheck.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalAssertions": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TotalAssertions",
+            "rid": "ri.SurfaceParityCheck.totalAssertions",
             "status": {
               "type": "active"
             },
@@ -1977,14 +2218,14 @@
         },
         "rid": "ri.SurfaceParityCheck",
         "status": "ACTIVE",
-        "titleProperty": "parityCheckId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SurfacePublication": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1993,10 +2234,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "publishedSurface",
+          "apiName": "publications",
           "cardinality": "ONE",
-          "displayName": "publishedSurface",
-          "foreignKeyPropertyApiName": "surfaceId",
+          "displayName": "publications",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.ProviderPodSurface.surface-has-publication.SurfacePublication",
           "objectTypeApiName": "ProviderPodSurface",
           "status": "ACTIVE"
@@ -2006,7 +2247,7 @@
         "aliases": [],
         "apiName": "SurfacePublication",
         "datasources": [],
-        "description": "A publication record that registers a provider pod surface in the network-awai registry with provenance and versioning.",
+        "description": "A publication event recording the approval and deployment of a provider-pod surface version.",
         "displayName": "Surface Publication",
         "icon": {
           "color": "#2D72D2",
@@ -2014,8 +2255,44 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "publicationId",
+        "primaryKey": "entityId",
         "properties": {
+          "approvedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ApprovedAt",
+            "rid": "ri.SurfacePublication.approvedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "approvedBy": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ApprovedBy",
+            "rid": "ri.SurfacePublication.approvedBy",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SurfacePublication.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2034,6 +2311,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.SurfacePublication.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SurfacePublication.entityId",
             "status": {
               "type": "active"
             },
@@ -2064,48 +2353,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isApproved": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsApproved",
-            "rid": "ri.SurfacePublication.isApproved",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SurfacePublication.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "provenanceHash": {
+          "publicationDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProvenanceHash",
-            "rid": "ri.SurfacePublication.provenanceHash",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "publicationId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "PublicationId",
-            "rid": "ri.SurfacePublication.publicationId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "publicationVersion": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "PublicationVersion",
-            "rid": "ri.SurfacePublication.publicationVersion",
+            "displayName": "PublicationDigest",
+            "rid": "ri.SurfacePublication.publicationDigest",
             "status": {
               "type": "active"
             },
@@ -2124,24 +2389,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registryEndpoint": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegistryEndpoint",
-            "rid": "ri.SurfacePublication.registryEndpoint",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "surfaceId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SurfaceId",
-            "rid": "ri.SurfacePublication.surfaceId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SurfacePublication.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2175,57 +2428,179 @@
         },
         "rid": "ri.SurfacePublication",
         "status": "ACTIVE",
-        "titleProperty": "publicationId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "providerPodSurfaceGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "providerPodSurfaceGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.provider-pod-surface-to-repository-anchor.AiueosArtifact",
+          "objectTypeApiName": "AiueosArtifact",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "providerPodSurfaceDomainItems",
+          "cardinality": "MANY",
+          "displayName": "providerPodSurfaceDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.provider-pod-surface-to-canonical-parent.AiueosArtifact",
+          "objectTypeApiName": "AiueosArtifact",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppProviderPod",
-    "description": "Ontology for managing provider pod surfaces, AIUEOS artifacts, MCP components, and their publication lifecycle within the network-awai ecosystem.",
+    "description": "Ontology governing AIUEOS provider-pod surface artifacts, MCP components, migration records, and publication workflows for the network-awai app-provider-pod repository.",
     "displayName": "Provider Pod Surface Ontology",
     "rid": "ri.ontology.main.ontology.network-awai-app-provider-pod-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

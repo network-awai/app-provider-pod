@@ -12,8 +12,10 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   AiueosArtifact,
+  RepositoryAnchor,
   McpComponent,
   MigrationRecord,
+  SekaiShushuDomain,
   ProviderPodSurface,
   SurfaceParityCheck,
   SurfacePublication,

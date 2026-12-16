@@ -17,24 +17,33 @@ import type {
 
 export namespace MigrationRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isComplete'
-    | 'migrationId'
-    | 'migrationTitle'
-    | 'sourceWave'
-    | 'targetWave'
+    | 'migrationWave'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceFormat'
+    | 'targetFormat'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveredSurfaces: ProviderPodSurface.ObjectSet;
+    readonly migrationRecord: ProviderPodSurface.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,6 +65,12 @@ export namespace MigrationRecord {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +89,33 @@ export namespace MigrationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'MigrationId'
+     *   display name: 'MigrationWave'
      */
-    readonly migrationId: $PropType['string'];
+    readonly migrationWave: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MigrationTitle'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly migrationTitle: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceWave'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceWave: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetWave'
+     *   display name: 'SourceFormat'
      */
-    readonly targetWave: $PropType['integer'] | undefined;
+    readonly sourceFormat: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetFormat'
+     */
+    readonly targetFormat: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +149,16 @@ export interface MigrationRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'MigrationRecord';
-  primaryKeyApiName: 'migrationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: MigrationRecord.ObjectSet;
     props: MigrationRecord.Props;
     linksType: MigrationRecord.Links;
     strictProps: MigrationRecord.StrictProps;
-    requiredProps: 'migrationId';
+    requiredProps: 'entityId';
     apiName: 'MigrationRecord';
-    description: 'A record tracking migration state and TODO items for evolving the provider pod surface between versions.';
+    description: 'A record tracking a migration step from legacy format to the current provider-pod surface structure.';
     displayName: 'Migration Record';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface MigrationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredSurfaces: $ObjectMetadata.Link<ProviderPodSurface, true>;
+      migrationRecord: $ObjectMetadata.Link<ProviderPodSurface, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'migrationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,6 +206,12 @@ export interface MigrationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +230,33 @@ export interface MigrationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MigrationId'
+       *   display name: 'MigrationWave'
        */
-      migrationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      migrationWave: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MigrationTitle'
+       *   display name: 'OntologyVerificationState'
        */
-      migrationTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceWave'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceWave: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetWave'
+       *   display name: 'SourceFormat'
        */
-      targetWave: $PropertyDef<'integer', 'nullable', 'single'>;
+      sourceFormat: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetFormat'
+       */
+      targetFormat: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +272,7 @@ export interface MigrationRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.MigrationRecord';
     status: 'ACTIVE';
-    titleProperty: 'migrationId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const MigrationRecord = {
   type: 'object',
   apiName: 'MigrationRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'migrationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.MigrationRecord',

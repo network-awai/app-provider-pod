@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProviderPodSurface } from './ProviderPodSurface.js';
+import type { McpComponent } from './McpComponent.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +17,39 @@ import type {
 
 export namespace SurfaceParityCheck {
   export type PropertyKeys =
-    | 'checkResult'
-    | 'coveragePercent'
+    | 'canonicalTargetId'
+    | 'checkTimestamp'
     | 'createdAt'
-    | 'diffCount'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
+    | 'failedAssertions'
     | 'governanceStatus'
     | 'isBlocking'
-    | 'parityCheckId'
-    | 'ranAt'
+    | 'ontologyVerificationState'
+    | 'passRate'
+    | 'repositoryAnchorId'
+    | 'totalAssertions'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly validatedSurfaces: ProviderPodSurface.ObjectSet;
+    readonly parityChecks: $SingleLinkAccessor<McpComponent>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CheckResult'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checkResult: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CoveragePercent'
+     *   display name: 'CheckTimestamp'
      */
-    readonly coveragePercent: $PropType['double'] | undefined;
+    readonly checkTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -56,21 +59,27 @@ export namespace SurfaceParityCheck {
     /**
      *   property status: active
      *
-     *   display name: 'DiffCount'
-     */
-    readonly diffCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FailedAssertions'
+     */
+    readonly failedAssertions: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +95,27 @@ export namespace SurfaceParityCheck {
     /**
      *   property status: active
      *
-     *   display name: 'ParityCheckId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly parityCheckId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RanAt'
+     *   display name: 'PassRate'
      */
-    readonly ranAt: $PropType['timestamp'] | undefined;
+    readonly passRate: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalAssertions'
+     */
+    readonly totalAssertions: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +149,16 @@ export interface SurfaceParityCheck extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SurfaceParityCheck';
-  primaryKeyApiName: 'parityCheckId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SurfaceParityCheck.ObjectSet;
     props: SurfaceParityCheck.Props;
     linksType: SurfaceParityCheck.Links;
     strictProps: SurfaceParityCheck.StrictProps;
-    requiredProps: 'parityCheckId';
+    requiredProps: 'entityId';
     apiName: 'SurfaceParityCheck';
-    description: 'A test record verifying that the ClojureScript surface and its MCP component render equivalent output.';
+    description: 'A test run verifying parity between the ClojureScript surface and the TypeScript MCP component.';
     displayName: 'Surface Parity Check';
     icon: {
       type: 'blueprint';
@@ -146,30 +167,30 @@ export interface SurfaceParityCheck extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      validatedSurfaces: $ObjectMetadata.Link<ProviderPodSurface, true>;
+      parityChecks: $ObjectMetadata.Link<McpComponent, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'parityCheckId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CheckResult'
+       *   display name: 'CanonicalTargetId'
        */
-      checkResult: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CoveragePercent'
+       *   display name: 'CheckTimestamp'
        */
-      coveragePercent: $PropertyDef<'double', 'nullable', 'single'>;
+      checkTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,21 +200,27 @@ export interface SurfaceParityCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DiffCount'
-       */
-      diffCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FailedAssertions'
+       */
+      failedAssertions: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +236,27 @@ export interface SurfaceParityCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ParityCheckId'
+       *   display name: 'OntologyVerificationState'
        */
-      parityCheckId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RanAt'
+       *   display name: 'PassRate'
        */
-      ranAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      passRate: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalAssertions'
+       */
+      totalAssertions: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +272,7 @@ export interface SurfaceParityCheck extends $ObjectTypeDefinition {
     };
     rid: 'ri.SurfaceParityCheck';
     status: 'ACTIVE';
-    titleProperty: 'parityCheckId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const SurfaceParityCheck = {
   type: 'object',
   apiName: 'SurfaceParityCheck',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'parityCheckId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SurfaceParityCheck',
